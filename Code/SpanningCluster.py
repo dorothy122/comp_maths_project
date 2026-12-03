@@ -139,11 +139,11 @@ def plotVaryL(S):
 
     # plot spanClusProb
     pVals = data[2]
-    lineStyles = ['-', '-.', '--', ':']
+    #lineStyles = ['-', '-.', '--', ':']
 
     for i in range(len(LVals)):
         L = LVals[i]
-        plt.plot(pVals, spanClusProbVals[i], label=f"L = {L}", linestyle=lineStyles[i])
+        plt.plot(pVals, spanClusProbVals[i], label=f"L = {L}")
 
     plt.xlabel("Occupation probability, p")
     plt.ylabel(r"$\Pi(p,L)$")
@@ -155,18 +155,63 @@ def plotVaryL(S):
     # plot siteSpanProb 
     for i in range(len(LVals)):
         L = LVals[i]
-        plt.plot(pVals,siteSpanProbVals[i], label=f"L = {L}", linestyle=lineStyles[i])
-
+        plt.plot(pVals,siteSpanProbVals[i], label=f"L = {L}")
+        # linestyle=lineStyles[i]
     plt.xlabel("Occupation Probability, p")
     plt.ylabel(r"$P(p,L)$")
-    plt.title(r"Spanning Cluster Density $P(p,L)$ for differen LxL grids")
+    plt.title(r"Spanning Cluster Density $P(p,L)$ for different LxL grids")
     plt.grid()
     plt.legend()
     plt.show()
     
 
+# compare to exact values
+def compareExact(S):
+    simulated = plotSim(2,S)
+    simSpanClusProb = simulated[0]
+    simSiteSpanProb = simulated[1]
+    pVals = simulated[2]
 
-plotVaryL(1000)
+    # generate exact vals 
+    exactSpanClusProb = []
+    exactSiteSpanProb = []
+    for p in pVals:
+        p = float(p)
+        spanClusProb = 4*(p**2)*(1-p)**2 + 4*(p**3)*(1-p) + p**4
+        exactSpanClusProb.append(spanClusProb)
+
+        siteSpanProb = 2*p**2 - p**3
+        exactSiteSpanProb.append(siteSpanProb)
+
+
+    # plot 
+    plt.plot(pVals, simSpanClusProb, label="Simulated Probability")
+    plt.plot(pVals,exactSpanClusProb, label="Exact Probability")
+    plt.xlabel("Probability Occupied, p")
+    plt.ylabel(r"\Pi(p,L)")
+    plt.title("Exact and Simulated Spanning Probability for a 2x2 Grid")
+    plt.legend()
+    plt.grid()
+    plt.show()
+
+    plt.plot(pVals,simSiteSpanProb, label="Simulated Probability")
+    plt.plot(pVals,exactSiteSpanProb,label="Exact Probability")
+    plt.xlabel("Probability Occupied, p")
+    plt.ylabel(r"P(p,L)")
+    plt.title("Exact and Simulated Spanning Cluster Density for a 2x2 Grid")
+    plt.legend()
+    plt.grid()
+    plt.show()
+
+
+
+
+
+
+
+compareExact(1000)
+
+#plotVaryL(1000)
 
 #plotSim(25,1000)
 #L size of grid, S number of simulations
@@ -176,3 +221,4 @@ plotVaryL(1000)
 # prob no spanning cluster = num simulations with no spanning clusters / total simulations
 
 # prob a site belongs to a spanning cluster = average spanning cluster size / total number of sites 
+
