@@ -2,33 +2,27 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.ndimage import label, sum, histogram
 import matplotlib as mpl
-areaImg=0
 import math
 
 def generateMaterial(L,p):
-    global areaImg
+
+    #genderates the field of sites
     board=np.random.rand(L,L)
+    #returns the board of  sites which are activeted
     m=board<p #from page 25
     
 
     lw, num = label(m) #Labels the clusters, from page 26
 
+
+    #creates a dictionary of with each cluster and its size 
     boardValues , boardCounts=np.unique(lw, return_counts=True)
 
     bvDict=dict(zip(boardValues,boardCounts))
 
 
 
-
-
-
-    area = sum(m, lw, index=np.arange(lw.max() + 1)) 
-
-    areaImg=area[lw]
-    """plt.imshow(areaImg, origin='lower')
-    plt.colorbar()
-    plt.show() 
-    """
+    
 
    
     return bvDict
@@ -76,7 +70,7 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
             addDictionaries(simValues,dic)
 
         #simValues= bining(simValues, [x for x in range(0,max(simValues.keys()),1)])
-        ma=0.3
+        ma=3.0
        
         
 
@@ -97,15 +91,24 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
         nd=dict(zip(n,v))
 
 
-        ratio=((min(0.3,max(nd))- min(nd)))
         
+       
+
         
-        bins= [min(nd)+x/binNumber*ratio for x in range(binNumber)]
-        
-        nd=bining(nd,bins)
         
 
-        nd={a:b for a,b in nd.items() if b!=0 and math.log10(b)<0.1}
+        nd={a:b for a,b in nd.items() if b>0.001 and math.log10(b)<0.1  }
+
+
+        mn=min(nd)
+        distance=(min(3.0,max(nd))- mn)
+
+        bins=[mn+(distance+1)**(i/(binNumber-1))-1  for i in range(binNumber)]
+
+        
+        nd=bining(nd,bins)
+
+        nd={u:v for u,v in nd.items() if v>0.0001}
 
          
 
@@ -135,4 +138,4 @@ def generateDict(L,p):
 
 
 
-simulate(1000,[0.45,0.5,0.54,0.57,0.58],simNumber=100,binNumber=1000)
+simulate(1000,[0.45,0.5,0.54,0.57,0.58],simNumber=100,binNumber=32)
