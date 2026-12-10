@@ -10,12 +10,6 @@ def generateMaterial(L,p):
     board=np.random.rand(L,L)
     m=board<p #from page 25
     
-    
-
-
-
-
-
 
     lw, num = label(m) #Labels the clusters, from page 26
 

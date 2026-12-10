@@ -93,21 +93,25 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
         n=np.array(list( retdict.keys()))
         divisor=(LValue**2*simNumber)
         v=np.array([v/divisor for v in retdict.values()])
-        v=v*n**2
+        v=v*n**2.05
 
         n=n*abs(Pvalue-0.59275)**(1/0.4)
 
         nd=dict(zip(n,v))
 
-        nd=bining(nd,bins)
-        nd={a:b for a,b in nd.items() if b!=0}
-
+        #nd=bining(nd,bins)
         
 
-        plt.loglog(nd.keys(),nd.values(),label= f"p= {Pvalue}")
+        nd={a:b for a,b in nd.items() if b!=0 and math.log10(b)<0.1}
 
-    plt.xlabel= "s"
-    plt.ylabel= "n(s,p)"
+         
+
+        
+        plt.loglog(nd.keys(),nd.values())
+        #plt.loglog(nd.keys(),nd.values(),label= f"p= {Pvalue}")
+
+    plt.xlabel("$log_{10}(s|p-p_c|^{1/σ }$")
+    plt.ylabel("$log_{10}(n(s,p)s^τ)$")
     plt.legend()
     plt.show()
 
@@ -128,4 +132,4 @@ def generateDict(L,p):
 
 
 
-simulate(512,[0.45,0.5,0.54,0.57,0.58],simNumber=1000,binNumber=100)
+simulate(1000,[0.45,0.5,0.54,0.57,0.58],simNumber=10,binNumber=100)
