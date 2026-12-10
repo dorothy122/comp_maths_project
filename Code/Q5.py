@@ -18,9 +18,6 @@ def generateMaterial(L,p):
     bvDict=dict(zip(boardValues,boardCounts))
 
 
-    span=np.union1d(np.intersect1d(lw[:,0],lw[:,-1]), np.intersect1d(lw[0,:],lw[-1,:]))
-    span=[x for x in span if x != 0]
-
 
 
 
@@ -81,7 +78,7 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
         #simValues= bining(simValues, [x for x in range(0,max(simValues.keys()),1)])
         ma=0.3
        
-        bins= [ pow(ma,x/(binNumber-1)) for x in range(binNumber)]
+        
 
 
 
@@ -99,7 +96,13 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
 
         nd=dict(zip(n,v))
 
-        #nd=bining(nd,bins)
+
+        ratio=((min(0.3,max(nd))- min(nd)))
+        
+        
+        bins= [min(nd)+x/binNumber*ratio for x in range(binNumber)]
+        
+        nd=bining(nd,bins)
         
 
         nd={a:b for a,b in nd.items() if b!=0 and math.log10(b)<0.1}
@@ -132,4 +135,4 @@ def generateDict(L,p):
 
 
 
-simulate(1000,[0.45,0.5,0.54,0.57,0.58],simNumber=10,binNumber=100)
+simulate(1000,[0.45,0.5,0.54,0.57,0.58],simNumber=100,binNumber=1000)
