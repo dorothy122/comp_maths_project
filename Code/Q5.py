@@ -4,6 +4,8 @@ from scipy.ndimage import label, sum, histogram
 import matplotlib as mpl
 import math
 
+plt.rcParams.update({'font.size':12})
+
 def generateMaterial(L,p):
 
     #genderates the field of sites
@@ -113,7 +115,7 @@ def simulate(LValue,Pvalues,binNumber=10,simNumber=1000):
          
 
         
-        plt.loglog(nd.keys(),nd.values())
+        plt.loglog(nd.keys(),nd.values(),lw=3)
         #plt.loglog(nd.keys(),nd.values(),label= f"p= {Pvalue}")
 
     plt.xlabel("$log_{10}(s|p-p_c|^{1/σ }$")
